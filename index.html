@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10372a" />
+    <title>一键字幕生成</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <a class="brand" href="#"><span>澄</span>一键字幕生成器</a>
+        
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">PRIVATE BY DEFAULT</p>
+        <h1>视频和音频，在你的浏览器里变成字幕。</h1>
+        <p class="lede">文件不会上传到服务器。首次识别会下载模型并保存到浏览器缓存，之后可直接使用。</p>
+      </section>
+
+      <section class="model-library" aria-label="本地模型库">
+        <div class="library-heading"><div><p class="eyebrow">MODEL LIBRARY</p><h2>先下载，再识别</h2></div><button id="removeModels" class="remove-models" type="button">清除本地模型</button></div>
+        <p class="library-note">模型从国内下载节点获取并保存在当前浏览器。视频、音频不会上传。</p>
+        <div class="model-cards">
+          <article class="model-card" data-model="q8"><div><span class="model-tag">F16</span><h3>高精度模型</h3><p>效果更好，模型约 488 MB，适合追求字幕质量。</p></div><div class="model-card-foot"><span id="q8Status">未下载</span><button data-download="q8" type="button">下载 F16</button></div></article>
+          <article class="model-card" data-model="q4"><div><span class="model-tag">Q5</span><h3>快速模型</h3><p>模型约 190 MB，运行更轻，适合一般电脑。</p></div><div class="model-card-foot"><span id="q4Status">未下载</span><button data-download="q4" type="button">下载 Q5</button></div></article>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="识别设置">
+        <div>
+          <p class="field-label">识别质量</p>
+          <div class="model-options" role="radiogroup" aria-label="模型精度">
+            <label class="model-option selected"><input type="radio" name="precision" value="q8" checked /><span><strong>高精度 · F16</strong><small>需先在模型库下载</small></span></label>
+            <label class="model-option"><input type="radio" name="precision" value="q4" /><span><strong>快速 · Q5</strong><small>需先在模型库下载</small></span></label>
+          </div>
+        </div>
+        <label class="language-field"><span class="field-label">识别语言</span><select id="language"><option value="chinese">中文</option><option value="english">English</option><option value="japanese">日本语</option></select></label>
+      </section>
+
+      <section id="dropzone" class="dropzone" aria-label="上传视频或音频">
+        <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.mp4,.mov,.mkv,.webm" hidden />
+        <div class="drop-mark">↥</div>
+        <h2>选择视频或音频文件</h2>
+        <p>或将文件拖到这里。常见 MP4、MP3、WAV、M4A 均可。</p>
+        <button id="chooseFile" type="button" disabled>请先下载模型</button>
+        <p id="fileInfo" class="file-info" hidden></p>
+      </section>
+
+      <section class="progress-area" aria-live="polite">
+        <div id="progressText">等待导入素材</div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </section>
+
+      <section class="transcript">
+        <div class="section-head"><div><p class="eyebrow">TRANSCRIPT</p><h2>字幕稿</h2></div><div class="actions"><span id="count">0 段</span><button id="downloadSrt" type="button" disabled>导出 SRT</button><button id="clear" type="button" disabled>清空</button></div></div>
+        <div id="emptyState" class="empty"><span>⌁</span><p>识别出的字幕会显示在这里</p></div>
+        <div id="captionList" class="caption-list"></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
